@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/Users/Dell/OneDrive/Desktop/PercentCalculator/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percent Calculator - Made by Kartik Pal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Particles Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: linear-gradient(45deg, #a855f7, #06b6d4);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            padding-top: 40px;
+        }
+
+        /* Branding Header */
+        .branding {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .main-title {
+            font-size: 4.5em;
+            background: linear-gradient(45deg, #a855f7, #06b6d4, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .made-by {
+            font-size: 28px;
+            background: linear-gradient(45deg, #FFD700, #FF8C00, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            margin-bottom: 15px;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        .tagline {
+            font-size: 1.4em;
+            color: #cccccc;
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px #a855f7); }
+            to { filter: drop-shadow(0 0 30px #06b6d4); }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+
+        /* Glassmorphism Cards */
+        .calc-card {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .calc-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.7);
+        }
+
+        /* Unique Section Colors */
+        .card-1 { box-shadow: 0 0 40px rgba(168, 85, 247, 0.4); border-image: linear-gradient(45deg, #a855f7, transparent) 1; }
+        .card-2 { box-shadow: 0 0 40px rgba(6, 182, 212, 0.4); border-image: linear-gradient(45deg, #06b6d4, transparent) 1; }
+        .card-3 { box-shadow: 0 0 40px rgba(236, 72, 153, 0.4); border-image: linear-gradient(45deg, #ec4899, transparent) 1; }
+        .card-4 { box-shadow: 0 0 40px rgba(34, 197, 94, 0.4); border-image: linear-gradient(45deg, #22c55e, transparent) 1; }
+        .card-5 { box-shadow: 0 0 40px rgba(251, 191, 36, 0.4); border-image: linear-gradient(45deg, #fbbf24, transparent) 1; }
+
+        .section-title {
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            min-width: 100px;
+            color: #e5e7eb;
+        }
+
+        input[type="number"] {
+            padding: 18px 24px;
+            font-size: 1.4em;
+            background: rgba(20, 20, 20, 0.8);
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            border-radius: 16px;
+            width: 200px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #a855f7;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+            background: rgba(30, 30, 30, 0.9);
+        }
+
+        .calculate-btn {
+            background: linear-gradient(45deg, #a855f7, #06b6d4);
+            color: white;
+            border: none;
+            padding: 18px 48px;
+            font-size: 1.4em;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .calculate-btn:hover {
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.8);
+            transform: scale(1.05);
+        }
+
+        .calculate-btn.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid transparent;
+            border-top: 2px solid #ffffff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result-box {
+            background: rgba(0, 30, 0, 0.8);
+            border: 2px solid #00ff88;
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 25px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 800;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .result-box.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .formula {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-top: 12px;
+            font-style: italic;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .error {
+            background: rgba(40, 0, 0, 0.8);
+            border: 2px solid #ff4444;
+            color: #ff4444;
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 25px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+            box-shadow: 0 0 25px rgba(255, 68, 68, 0.5);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Custom Neon Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(10, 10, 10, 0.8);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #a855f7, #06b6d4);
+            border-radius: 6px;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .main-title {
+                font-size: 3em;
+            }
+            
+            .made-by {
+                font-size: 22px;
+            }
+            
+            .input-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            input[type="number"] {
+                width: 100%;
+            }
+            
+            .calc-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"><div class="particle" style="left: 62.7638%; height: 6.71436px; width: 6.71436px; animation-delay: 1.14708s; animation-duration: 27.5378s;"></div><div class="particle" style="left: 16.9132%; height: 5.06545px; width: 5.06545px; animation-delay: 8.68888s; animation-duration: 28.3771s;"></div><div class="particle" style="left: 11.7122%; height: 5.8503px; width: 5.8503px; animation-delay: 1.09178s; animation-duration: 20.6532s;"></div><div class="particle" style="left: 61.724%; height: 4.38564px; width: 4.38564px; animation-delay: 0.476339s; animation-duration: 24.0952s;"></div><div class="particle" style="left: 31.6316%; height: 2.12165px; width: 2.12165px; animation-delay: 1.56708s; animation-duration: 24.7195s;"></div><div class="particle" style="left: 8.20503%; height: 7.79877px; width: 7.79877px; animation-delay: 8.54979s; animation-duration: 33.2929s;"></div><div class="particle" style="left: 44.2764%; height: 2.10035px; width: 2.10035px; animation-delay: 15.5752s; animation-duration: 20.329s;"></div><div class="particle" style="left: 63.643%; height: 5.43047px; width: 5.43047px; animation-delay: 0.355385s; animation-duration: 31.3471s;"></div><div class="particle" style="left: 6.4056%; height: 6.8807px; width: 6.8807px; animation-delay: 11.9796s; animation-duration: 25.144s;"></div><div class="particle" style="left: 24.5018%; height: 5.04675px; width: 5.04675px; animation-delay: 8.37997s; animation-duration: 37.5724s;"></div><div class="particle" style="left: 33.3475%; height: 2.78369px; width: 2.78369px; animation-delay: 19.0011s; animation-duration: 37.9294s;"></div><div class="particle" style="left: 11.441%; height: 4.75469px; width: 4.75469px; animation-delay: 0.813094s; animation-duration: 33.9694s;"></div><div class="particle" style="left: 34.9611%; height: 7.15866px; width: 7.15866px; animation-delay: 5.52276s; animation-duration: 28.4119s;"></div><div class="particle" style="left: 81.6029%; height: 4.40533px; width: 4.40533px; animation-delay: 7.12823s; animation-duration: 23.2062s;"></div><div class="particle" style="left: 30.1933%; height: 4.45412px; width: 4.45412px; animation-delay: 2.53645s; animation-duration: 31.0952s;"></div><div class="particle" style="left: 1.41537%; height: 3.27781px; width: 3.27781px; animation-delay: 7.96979s; animation-duration: 29.3997s;"></div><div class="particle" style="left: 45.6153%; height: 3.4654px; width: 3.4654px; animation-delay: 11.4263s; animation-duration: 29.5289s;"></div><div class="particle" style="left: 65.8621%; height: 7.03043px; width: 7.03043px; animation-delay: 0.662964s; animation-duration: 27.4909s;"></div><div class="particle" style="left: 53.6488%; height: 5.91635px; width: 5.91635px; animation-delay: 19.1482s; animation-duration: 22.3267s;"></div><div class="particle" style="left: 37.2042%; height: 5.07059px; width: 5.07059px; animation-delay: 7.67728s; animation-duration: 39.9039s;"></div><div class="particle" style="left: 60.7959%; height: 2.48997px; width: 2.48997px; animation-delay: 8.82579s; animation-duration: 35.5651s;"></div><div class="particle" style="left: 60.0595%; height: 4.29285px; width: 4.29285px; animation-delay: 0.167874s; animation-duration: 35.7263s;"></div><div class="particle" style="left: 53.814%; height: 4.47592px; width: 4.47592px; animation-delay: 8.41502s; animation-duration: 38.5682s;"></div><div class="particle" style="left: 73.7356%; height: 6.41221px; width: 6.41221px; animation-delay: 0.633693s; animation-duration: 37.574s;"></div><div class="particle" style="left: 50.9348%; height: 4.14286px; width: 4.14286px; animation-delay: 1.48637s; animation-duration: 33.1261s;"></div><div class="particle" style="left: 86.7809%; height: 5.57239px; width: 5.57239px; animation-delay: 7.35276s; animation-duration: 21.5527s;"></div><div class="particle" style="left: 63.6894%; height: 5.17505px; width: 5.17505px; animation-delay: 12.2512s; animation-duration: 31.4012s;"></div><div class="particle" style="left: 42.0954%; height: 5.52219px; width: 5.52219px; animation-delay: 11.9419s; animation-duration: 34.2745s;"></div><div class="particle" style="left: 58.7553%; height: 5.36969px; width: 5.36969px; animation-delay: 18.6712s; animation-duration: 26.0687s;"></div><div class="particle" style="left: 30.0004%; height: 5.91274px; width: 5.91274px; animation-delay: 2.06158s; animation-duration: 30.7895s;"></div><div class="particle" style="left: 68.1558%; height: 4.53216px; width: 4.53216px; animation-delay: 11.1451s; animation-duration: 32.0337s;"></div><div class="particle" style="left: 56.2176%; height: 2.65846px; width: 2.65846px; animation-delay: 7.97551s; animation-duration: 37.9166s;"></div><div class="particle" style="left: 90.1487%; height: 6.86799px; width: 6.86799px; animation-delay: 14.2696s; animation-duration: 26.9632s;"></div><div class="particle" style="left: 77.5949%; height: 4.19319px; width: 4.19319px; animation-delay: 0.290522s; animation-duration: 20.6589s;"></div><div class="particle" style="left: 15.3117%; height: 6.26342px; width: 6.26342px; animation-delay: 17.5391s; animation-duration: 29.9671s;"></div><div class="particle" style="left: 73.6472%; height: 3.18798px; width: 3.18798px; animation-delay: 14.5148s; animation-duration: 33.6161s;"></div><div class="particle" style="left: 37.6215%; height: 4.71101px; width: 4.71101px; animation-delay: 9.07858s; animation-duration: 25.9991s;"></div><div class="particle" style="left: 5.34747%; height: 7.44593px; width: 7.44593px; animation-delay: 17.2168s; animation-duration: 35.9902s;"></div><div class="particle" style="left: 7.43114%; height: 7.94654px; width: 7.94654px; animation-delay: 6.03065s; animation-duration: 31.7552s;"></div><div class="particle" style="left: 53.7652%; height: 7.83091px; width: 7.83091px; animation-delay: 16.1367s; animation-duration: 28.4886s;"></div><div class="particle" style="left: 38.3565%; height: 6.18293px; width: 6.18293px; animation-delay: 15.3908s; animation-duration: 38.0619s;"></div><div class="particle" style="left: 28.5361%; height: 7.73898px; width: 7.73898px; animation-delay: 5.26224s; animation-duration: 32.86s;"></div><div class="particle" style="left: 17.5063%; height: 3.81206px; width: 3.81206px; animation-delay: 5.49073s; animation-duration: 24.8256s;"></div><div class="particle" style="left: 63.2083%; height: 5.04319px; width: 5.04319px; animation-delay: 8.71316s; animation-duration: 36.9431s;"></div><div class="particle" style="left: 29.0534%; height: 5.55658px; width: 5.55658px; animation-delay: 3.72733s; animation-duration: 32.8265s;"></div><div class="particle" style="left: 42.4145%; height: 2.96551px; width: 2.96551px; animation-delay: 4.10875s; animation-duration: 24.7402s;"></div><div class="particle" style="left: 34.1932%; height: 4.80434px; width: 4.80434px; animation-delay: 12.7686s; animation-duration: 25.9339s;"></div><div class="particle" style="left: 19.0789%; height: 6.67062px; width: 6.67062px; animation-delay: 14.3867s; animation-duration: 38.0165s;"></div><div class="particle" style="left: 57.4721%; height: 6.49488px; width: 6.49488px; animation-delay: 16.6278s; animation-duration: 26.2959s;"></div><div class="particle" style="left: 6.07204%; height: 4.81675px; width: 4.81675px; animation-delay: 16.3634s; animation-duration: 20.384s;"></div></div>
+
+    <div class="container">
+        <!-- Branding -->
+        <div class="branding">
+            <h1 class="main-title">Percent Calculator</h1>
+            <div class="made-by">Made by Kartik Pal</div>
+            <p class="tagline">Calculate percentages instantly with 5 powerful tools</p>
+        </div>
+
+        <!-- Section 1: What is X% of Y? -->
+        <div class="calc-card card-1">
+            <h2 class="section-title" style="color: #a855f7;">1. What is X% of Y?</h2>
+            <div class="input-group">
+                <label>X (%):</label>
+                <input type="number" id="percent1-input" placeholder="25" step="0.01" min="0">
+                <label>Y:</label>
+                <input type="number" id="of1-input" placeholder="200" step="0.01" min="0">
+                <button class="calculate-btn" onclick="calculatePercentOf()">Calculate</button>
+            </div>
+            <div id="result1" class="result-box show">10,800<div class="formula">((6% / 100) × 180000)</div></div>
+            <div id="error1" class="error"></div>
+        </div>
+
+        <!-- Section 2: X is what percent of Y? -->
+        <div class="calc-card card-2">
+            <h2 class="section-title" style="color: #06b6d4;">2. X is what percent of Y?</h2>
+            <div class="input-group">
+                <label>X:</label>
+                <input type="number" id="is2-input" placeholder="50" step="0.01" min="0">
+                <label>Y:</label>
+                <input type="number" id="of2-input" placeholder="200" step="0.01" min="0">
+                <button class="calculate-btn" onclick="calculatePercent()">Calculate</button>
+            </div>
+            <div id="result2" class="result-box"></div>
+            <div id="error2" class="error"></div>
+        </div>
+
+        <!-- Section 3: Percentage change -->
+        <div class="calc-card card-3">
+            <h2 class="section-title" style="color: #ec4899;">3. % change from X to Y</h2>
+            <div class="input-group">
+                <label>From:</label>
+                <input type="number" id="from3-input" placeholder="100" step="0.01" min="0">
+                <label>To:</label>
+                <input type="number" id="to3-input" placeholder="120" step="0.01">
+                <button class="calculate-btn" onclick="calculateChange()">Calculate</button>
+            </div>
+            <div id="result3" class="result-box"></div>
+            <div id="error3" class="error"></div>
+        </div>
+
+        <!-- Section 4: Add X% to Y -->
+        <div class="calc-card card-4">
+            <h2 class="section-title" style="color: #22c55e;">4. Add X% to Y</h2>
+            <div class="input-group">
+                <label>X (%):</label>
+                <input type="number" id="addPercent4-input" placeholder="10" step="0.01" min="0">
+                <label>Y:</label>
+                <input type="number" id="addNumber4-input" placeholder="100" step="0.01" min="0">
+                <button class="calculate-btn" onclick="calculateAddPercent()">Calculate</button>
+            </div>
+            <div id="result4" class="result-box"></div>
+            <div id="error4" class="error"></div>
+        </div>
+
+        <!-- Section 5: Subtract X% from Y -->
+        <div class="calc-card card-5">
+            <h2 class="section-title" style="color: #fbbf24;">5. Subtract X% from Y</h2>
+            <div class="input-group">
+                <label>X (%):</label>
+                <input type="number" id="subtractPercent5-input" placeholder="10" step="0.01" min="0">
+                <label>Y:</label>
+                <input type="number" id="subtractNumber5-input" placeholder="100" step="0.01" min="0">
+                <button class="calculate-btn" onclick="calculateSubtractPercent()">Calculate</button>
+            </div>
+            <div id="result5" class="result-box"></div>
+            <div id="error5" class="error"></div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = particle.style.height = (Math.random() * 6 + 2) + 'px';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 20 + 20) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Button loading state
+        function setButtonLoading(btn, loading) {
+            if (loading) {
+                btn.classList.add('loading');
+                btn.disabled = true;
+                btn.textContent = 'Calculating...';
+            } else {
+                btn.classList.remove('loading');
+                btn.disabled = false;
+                btn.textContent = 'Calculate';
+            }
+        }
+
+        function showResult(resultId, value, formula) {
+            const resultBox = document.getElementById(resultId);
+            resultBox.innerHTML = `${value.toLocaleString(undefined, {maximumFractionDigits: 2})}<div class="formula">${formula}</div>`;
+            resultBox.classList.add('show');
+        }
+
+        function showError(errorId, message) {
+            const errorDiv = document.getElementById(errorId);
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 4000);
+        }
+
+        function validateInputs(...inputs) {
+            return inputs.every(input => {
+                const value = parseFloat(input.value);
+                return !isNaN(value) && value !== '';
+            });
+        }
+
+        const originalFunctions = {
+            calculatePercentOf: calculatePercentOf,
+            calculatePercent: calculatePercent,
+            calculateChange: calculateChange,
+            calculateAddPercent: calculateAddPercent,
+            calculateSubtractPercent: calculateSubtractPercent
+        };
+
+        function calculatePercentOf() {
+            const btn = event.target;
+            setButtonLoading(btn, true);
+            
+            const percentInput = document.getElementById('percent1-input');
+            const ofInput = document.getElementById('of1-input');
+            
+            if (!validateInputs(percentInput, ofInput)) {
+                showError('error1', 'Please enter valid numbers');
+                setButtonLoading(btn, false);
+                return;
+            }
+
+            setTimeout(() => {
+                const percent = parseFloat(percentInput.value) / 100;
+                const of = parseFloat(ofInput.value);
+                const result = percent * of;
+                showResult('result1', result, `((${percentInput.value}% / 100) × ${ofInput.value})`);
+                setButtonLoading(btn, false);
+            }, 800);
+        }
+
+        function calculatePercent() {
+            const btn = event.target;
+            setButtonLoading(btn, true);
+            
+            const isInput = document.getElementById('is2-input');
+            const ofInput = document.getElementById('of2-input');
+            
+            if (!validateInputs(isInput, ofInput)) {
+                showError('error2', 'Please enter valid numbers');
+                setButtonLoading(btn, false);
+                return;
+            }
+
+            setTimeout(() => {
+                const is = parseFloat(isInput.value);
+                const of = parseFloat(ofInput.value);
+                const result = (is / of) * 100;
+                showResult('result2', result, `(${isInput.value} ÷ ${ofInput.value}) × 100`);
+                setButtonLoading(btn, false);
+            }, 800);
+        }
+
+        function calculateChange() {
+            const btn = event.target;
+            setButtonLoading(btn, true);
+            
+            const fromInput = document.getElementById('from3-input');
+            const toInput = document.getElementById('to3-input');
+            
+            if (!validateInputs(fromInput, toInput)) {
+                showError('error3', 'Please enter valid numbers');
+                setButtonLoading(btn, false);
+                return;
+            }
+
+            setTimeout(() => {
+                const from = parseFloat(fromInput.value);
+                const to = parseFloat(toInput.value);
+                const change = ((to - from) / from) * 100;
+                const direction = change >= 0 ? 'Increase' : 'Decrease';
+                showResult('result3', Math.abs(change), `${direction}: (((${toInput.value} - ${fromInput.value}) ÷ ${fromInput.value}) × 100)`);
+                setButtonLoading(btn, false);
+            }, 800);
+        }
+
+        function calculateAddPercent() {
+            const btn = event.target;
+            setButtonLoading(btn, true);
+            
+            const percentInput = document.getElementById('addPercent4-input');
+            const numberInput = document.getElementById('addNumber4-input');
+            
+            if (!validateInputs(percentInput, numberInput)) {
+                showError('error4', 'Please enter valid numbers');
+                setButtonLoading(btn, false);
+                return;
+            }
+
+            setTimeout(() => {
+                const percent = parseFloat(percentInput.value) / 100;
+                const number = parseFloat(numberInput.value);
+                const result = number + (number * percent);
+                showResult('result4', result, `(${numberInput.value} + (${numberInput.value} × ${percentInput.value}% / 100))`);
+                setButtonLoading(btn, false);
+            }, 800);
+        }
+
+        function calculateSubtractPercent() {
+            const btn = event.target;
+            setButtonLoading(btn, true);
+            
+            const percentInput = document.getElementById('subtractPercent5-input');
+            const numberInput = document.getElementById('subtractNumber5-input');
+            
+            if (!validateInputs(percentInput, numberInput)) {
+                showError('error5', 'Please enter valid numbers');
+                setButtonLoading(btn, false);
+                return;
+            }
+
+            setTimeout(() => {
+                const percent = parseFloat(percentInput.value) / 100;
+                const number = parseFloat(numberInput.value);
+                const result = number - (number * percent);
+                showResult('result5', result, `(${numberInput.value} - (${numberInput.value} × ${percentInput.value}% / 100))`);
+                setButtonLoading(btn, false);
+            }, 800);
+        }
+
+        // Enter key support
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const activeElement = document.activeElement;
+                if (activeElement.tagName === 'INPUT' && activeElement.type === 'number') {
+                    const btn = activeElement.closest('.input-group').querySelector('.calculate-btn');
+                    if (btn) btn.click();
+                }
+            }
+        });
+
+        // Initialize particles on load
+        window.addEventListener('load', createParticles);
+    </script>
+
+
+
+</body></html>
